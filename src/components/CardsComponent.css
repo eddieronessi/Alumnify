@@ -1,0 +1,80 @@
+.card-link {
+  font-size: 1rem;
+  font-weight: bold;
+  text-decoration: none;
+  color: #5B2C6F;
+  margin-top: 15px;
+  padding: 8px 15px;
+  border: 2px solid #5B2C6F;
+  border-radius: 8px;
+  display: inline-block;
+  transition: all 0.3s ease;
+}
+
+.card-link:hover {
+  background-color: #5B2C6F;
+  color: white;
+}
+
+/* Force Bigger & Wider Cards */
+.custom-card {
+  width: 100% !important;
+  max-width: 450px !important;
+  min-width: 400px;
+  height: auto;
+  min-height: 560px; /* Increased height to prevent overlap */
+  margin: 20px 10px;
+  border-radius: 15px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+  transition: transform 0.2s ease-in-out;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 25px;
+  background-color: #fff;
+}
+
+/* Increase Image Size */
+.custom-card img {
+  width: 220px;
+  height: 220px;
+  border-radius: 10px;
+}
+
+/* Adjust Title */
+.custom-card .card-title {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #5B2C6F;
+  text-align: center;
+  margin-top: 15px; /* Added margin to separate from image */
+  margin-bottom: 10px; /* Added margin to separate from text */
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+/* Adjust Text */
+.custom-card .card-text {
+  font-size: 1.1rem;
+  color: gray;
+  text-align: center;
+  padding: 10px 15px;
+  line-height: 1.5; /* Added line height to prevent overlap */
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  white-space: normal;
+  margin-bottom: 15px; /* Ensures spacing before button */
+}
+
+/* Responsive Adjustments */
+@media (max-width: 1024px) {
+  .custom-card {
+    max-width: 350px;
+  }
+}
+
+@media (max-width: 768px) {
+  .custom-card {
+    max-width: 100%;
+  }
+}

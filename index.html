@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/src/assets/man.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Alumnify</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+    <script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import { getAuth, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyBLRqVKfB0utzx65SjMY42tYh78lA1cFvY",
+    authDomain: "alumnify1.firebaseapp.com",
+    projectId: "alumnify1",
+    storageBucket: "alumnify1.appspot.com",
+    messagingSenderId: "903637723406",
+    appId: "1:903637723406:web:9193fdb9d36eefff598f5f",
+    measurementId: "G-LYYE83MV8W"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+
+  // Create the profile section but keep it hidden initially
+  const profileSection = document.createElement("div");
+  profileSection.style.display = "none"; // initially hidden
+  profileSection.style.alignItems = "center";
+  profileSection.style.gap = "10px";
+
+  const img = document.createElement("img");
+  img.style.width = "40px";
+  img.style.height = "40px";
+  img.style.borderRadius = "50%";
+
+  const nameEmail = document.createElement("div");
+
+  const logoutBtn = document.createElement("button");
+  logoutBtn.textContent = "Sign Out";
+  logoutBtn.style.marginLeft = "10px";
+  logoutBtn.onclick = () => {
+    signOut(auth)
+      .then(() => {
+        localStorage.clear();
+        window.location.href = "/login";
+      })
+      .catch((error) => {
+        alert("Error signing out: " + error.message);
+      });
+  };
+
+  profileSection.appendChild(img);
+  profileSection.appendChild(nameEmail);
+  profileSection.appendChild(logoutBtn);
+
+  // Append to navbar or body
+  const navbar = document.querySelector(".navbar") || document.body;
+  navbar.appendChild(profileSection);
+
+  // Show only when user is authenticated
+  onAuthStateChanged(auth, (user) => {
+    if (user) {
+      const userName = localStorage.getItem("displayName") || user.displayName || "Alumni User";
+      const userEmail = localStorage.getItem("email") || user.email || "N/A";
+      const profilePhoto = localStorage.getItem("profilePhoto") || user.photoURL || "https://via.placeholder.com/40";
+
+      img.src = profilePhoto;
+      img.alt = "Profile";
+      nameEmail.innerHTML = `<strong>${userName}</strong><br/><small>${userEmail}</small>`;
+
+      profileSection.style.display = "flex"; // ✅ Show after login
+    } else {
+      profileSection.style.display = "none"; // Stay hidden if not logged in
+    }
+  });
+</script>
+
+
+  </body>
+</html>

@@ -1,0 +1,191 @@
+/* Set the width and height of the alumni carousel */
+.alumni-carousel {
+    width: 100%; /* Adjust as needed, can be 50% or full width */
+    margin: 0 auto; /* Center the carousel */
+    padding: 50px 0;
+}
+
+/* Alumni card styling */
+.alumni-card {
+    text-align: center;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s ease;
+    /* Ensure all cards are of the same size */
+    width: 100%; /* Ensures that the card width is consistent */
+    max-width: 300px; /* Adjust based on your needs */
+    margin: auto;
+    /* Decrease margin between cards */
+    margin-bottom: 10px; /* Reduced this value for a smaller gap */
+}
+
+.alumni-card:hover {
+    transform: translateY(-10px); /* Slight lift on hover */
+}
+
+/* Ensure the image is a square and add space at the top */
+.alumni-card img {
+    width: 200px;  /* Set fixed width */
+    height: 200px; /* Set height equal to width to make it square */
+    object-fit: cover; /* Ensure the image covers the square without distortion */
+    border-radius: 50%; /* Optional: Make the image circular */
+    margin: 20px auto 0; /* Add 20px margin at the top */
+}
+
+.alumni-card .card-title {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #2E8B57;
+    margin-bottom: 2px !important; /* Ensure minimal space */
+}
+
+.alumni-card .card-text {
+    font-size: 0.9rem;
+    color: gray;
+    text-align: center;
+    padding: 5px 10px;
+    white-space: normal; /* Ensure text wraps */
+    overflow-wrap: break-word; /* Break long words */
+}
+
+.alumni-card .card-body {
+    height: 300px; /* Adjust as needed */
+    overflow: hidden; /* Prevents overflow */
+    text-overflow: ellipsis; /* Adds ... when text overflows */
+}
+
+
+.card-content {
+    max-height: 300px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px; /* Adjust spacing between elements */
+}
+
+/* Remove the custom arrow styling to revert to default appearance */
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+    background-color: gray; /* Remove this line to revert to default */
+    border-radius: 80%; /* Optional: Remove or adjust as needed */
+}
+
+/* Optional: Adjust the size of the carousel arrows */
+
+/* Adjust carousel item layout for mobile */
+@media (max-width: 768px) {
+    .alumni-card .card-text {
+        font-size: 0.8rem;
+    }
+}
+
+/* ALUMNI CAROUSEL */
+.alumni-carousel {
+    width: 100%;
+    margin: 0 auto;
+    padding: 50px 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+/* ALUMNI CARD */
+.alumni-card {
+    flex: 1 1 auto;
+    width: 100%;
+    max-width: 220px; /* Adjusted for 5 cards per row */
+    min-width: 180px;
+    height: auto;
+    min-height: 320px;
+    margin: 10px 5px; /* Adjusted margin */
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s ease-in-out;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 15px;
+}
+
+.alumni-card:hover {
+    transform: scale(1.03);
+}
+
+/* IMAGE */
+.alumni-card img {
+    width: 120px; /* Slightly smaller image */
+    height: 120px;
+    margin: 10px auto;
+    border-radius: 50%;
+}
+
+/* TEXT */
+.alumni-card .card-title {
+    font-size: 1rem;
+    font-weight: bold;
+    color: #5B2C6F;
+    text-align: center;
+}
+
+.alumni-card .card-text {
+    font-size: 0.9rem;
+    color: gray;
+    text-align: center;
+    padding: 5px 10px;
+}
+
+/* GRID SYSTEM */
+.row {
+    margin-right: 0;
+    margin-left: 0;
+    width: 100%;
+}
+
+.col {
+    padding: 5px;
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+
+/* CAROUSEL CONTROLS */
+.carousel-control-prev,
+.carousel-control-next {
+    width: auto;
+}
+
+.carousel-control-prev {
+    margin-left: -0px;
+}
+
+.carousel-control-next {
+    margin-right: -0px;
+}
+
+/* RESPONSIVENESS */
+@media (max-width: 1024px) { /* Adjust for medium screens */
+    .alumni-card {
+        max-width: 180px;
+    }
+}
+
+@media (max-width: 768px) { /* Mobile view */
+    .alumni-card {
+        flex: 1 1 100%;
+        max-width: 280px;
+        margin-bottom: 15px;
+    }
+
+    .alumni-card img {
+        width: 120px;
+        height: 120px;
+    }
+
+    .carousel-control-prev {
+        margin-left: -0px;
+    }
+
+    .carousel-control-next {
+        margin-right: -0px;
+    }
+}
